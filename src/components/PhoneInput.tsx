@@ -32,7 +32,7 @@ const COUNTRY_CODES = [
   { code: '+7', country: 'Rusia', flag: '🇷🇺' }
 ];
 
-export default function PhoneInput({ value, onChange, required = false, className = '' }: PhoneInputProps) {
+export default function PhoneInput({ value, onChange, required = false }: PhoneInputProps) {
   const [selectedCountry, setSelectedCountry] = useState(COUNTRY_CODES[0]); // Default to Mexico
   const [phoneNumber, setPhoneNumber] = useState('');
   const [showCountryDropdown, setShowCountryDropdown] = useState(false);

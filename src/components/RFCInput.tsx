@@ -54,20 +54,15 @@ export default function RFCInput({ value, onChange, required = false, className 
 
     // Check if it's a valid format
     let isValidFormat = false;
-    let type = '';
 
     if (RFC_PATTERNS.FISICA.test(cleanRFC)) {
       isValidFormat = true;
-      type = 'Persona Física';
     } else if (RFC_PATTERNS.MORAL.test(cleanRFC)) {
       isValidFormat = true;
-      type = 'Persona Moral';
     } else if (RFC_PATTERNS.FISICA_SIN_HOMOCLAVE.test(cleanRFC)) {
       isValidFormat = true;
-      type = 'Persona Física (sin homoclave)';
     } else if (RFC_PATTERNS.MORAL_SIN_HOMOCLAVE.test(cleanRFC)) {
       isValidFormat = true;
-      type = 'Persona Moral (sin homoclave)';
     }
 
     if (!isValidFormat) {
@@ -78,11 +73,10 @@ export default function RFCInput({ value, onChange, required = false, className 
 
     // Additional validation for specific cases
     if (cleanRFC.length === 13) {
-      // Validate date part for 13-character RFCs
-      const datePart = cleanRFC.substring(4, 10); // YYMMDD
-      const year = parseInt(datePart.substring(0, 2));
-      const month = parseInt(datePart.substring(2, 4));
-      const day = parseInt(datePart.substring(4, 6));
+    // Validate date part for 13-character RFCs
+    const datePart = cleanRFC.substring(4, 10); // YYMMDD
+    const month = parseInt(datePart.substring(2, 4));
+    const day = parseInt(datePart.substring(4, 6));
 
       // Basic date validation
       if (month < 1 || month > 12) {
@@ -141,7 +135,7 @@ export default function RFCInput({ value, onChange, required = false, className 
       setFormattedValue(formatted);
       validateRFC(formatted);
     }
-  }, [value]);
+  }, [value, formattedValue, validateRFC]);
 
   // Get RFC type for display
   const getRFCType = (rfc: string) => {

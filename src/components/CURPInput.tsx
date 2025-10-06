@@ -63,7 +63,6 @@ export default function CURPInput({ value, onChange, required = false, className
     const checkDigit = cleanCURP.substring(16, 17); // Check digit
 
     // Validate date
-    const year = parseInt(birthDate.substring(0, 2));
     const month = parseInt(birthDate.substring(2, 4));
     const day = parseInt(birthDate.substring(4, 6));
 
@@ -143,7 +142,7 @@ export default function CURPInput({ value, onChange, required = false, className
       setFormattedValue(formatted);
       validateCURP(formatted);
     }
-  }, [value]);
+  }, [value, formattedValue, validateCURP]);
 
   // Get gender from CURP
   const getGender = (curp: string) => {

@@ -68,7 +68,7 @@ export default function EmailInput({ value, onChange, required = false, classNam
 
     // Show suggestions if user is typing before @
     if (newValue.includes('@')) {
-      const [localPart, domainPart] = newValue.split('@');
+      const [, domainPart] = newValue.split('@');
       if (domainPart && !domainPart.includes('.')) {
         const filteredSuggestions = COMMON_EMAIL_DOMAINS.filter(domain =>
           domain.toLowerCase().startsWith('@' + domainPart.toLowerCase())

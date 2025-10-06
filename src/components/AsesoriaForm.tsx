@@ -100,7 +100,7 @@ export default function AsesoriaForm() {
       setFormData(prev => ({
         ...prev,
         [parent]: {
-          ...(prev[parent as keyof ExpedienteData] as any),
+          ...(prev[parent as keyof ExpedienteData] as unknown as Record<string, unknown>),
           [child]: value
         }
       }));
@@ -361,11 +361,6 @@ Urgencia: ${formData.objetivo.urgencia}
 
 Se adjunta archivo XML con información completa.`;
     
-    // Set up share links
-    const whatsappLink = `https://wa.me/?text=${encodeURIComponent(mensaje)}`;
-    const telegramLink = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(mensaje)}`;
-    const emailShareLink = `mailto:?subject=${encodeURIComponent(`Expediente: ${formData.expediente}`)}&body=${encodeURIComponent(mensaje)}`;
-    
     // Show modal
     setShowShareModal(true);
     
@@ -388,7 +383,7 @@ Se adjunta archivo XML con información completa.`;
     }, 180000);
 
     return () => clearInterval(interval);
-  }, [formData.cliente.nombre]);
+  }, [formData.cliente.nombre, guardarLocal]);
 
   // Prevent data loss on close
   useEffect(() => {
@@ -400,7 +395,7 @@ Se adjunta archivo XML con información completa.`;
 
     window.addEventListener('beforeunload', handleBeforeUnload);
     return () => window.removeEventListener('beforeunload', handleBeforeUnload);
-  }, [formData.cliente.nombre]);
+  }, [formData.cliente.nombre, guardarLocal]);
 
   return (
     <div className="min-h-screen bg-gray-100 py-5 px-5">

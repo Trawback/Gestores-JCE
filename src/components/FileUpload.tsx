@@ -46,10 +46,6 @@ export default function FileUpload({ onFileLoad }: FileUploadProps) {
       return element?.textContent || '';
     };
 
-    const getXMLAttribute = (element: Element, attribute: string): string => {
-      return element.getAttribute(attribute) || '';
-    };
-
     // Parse cliente
     const cliente = expediente.querySelector('Cliente');
     const clienteData = {
